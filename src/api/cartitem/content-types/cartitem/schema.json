@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cartitems",
+  "info": {
+    "singularName": "cartitem",
+    "pluralName": "cartitems",
+    "displayName": "cartitem",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "quantity": {
+      "type": "integer",
+      "default": 1,
+      "min": 1
+    },
+    "cart": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cart.cart",
+      "inversedBy": "cartitems"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "cartitems"
+    }
+  }
+}

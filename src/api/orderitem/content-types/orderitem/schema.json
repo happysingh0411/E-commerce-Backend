@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orderitems",
+  "info": {
+    "singularName": "orderitem",
+    "pluralName": "orderitems",
+    "displayName": "orderitem",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "price": {
+      "type": "decimal"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "orderitems"
+    },
+    "order": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::order.order",
+      "inversedBy": "orderitems"
+    },
+    "quantity": {
+      "type": "integer",
+      "min": 1
+    }
+  }
+}
